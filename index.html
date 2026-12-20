@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L'atelier de Mamie</title>
+<title>L'atelier de Lucette</title>
 <meta name="theme-color" content="#5a2420">
 <meta name="description" content="Un atelier de peinture impressionniste, à faire du bout du doigt.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
@@ -181,7 +181,7 @@ footer::before{content:"✦  ✦  ✦";display:block;font-style:normal;font-size
 <body>
 
 <header class="entete">
-  <h1>L'atelier de Mamie</h1>
+  <h1>L'atelier de Lucette</h1>
   <nav class="onglets" role="tablist">
     <button class="onglet" id="ongletAtelier" role="tab" aria-selected="true">🖌️ Peindre</button>
     <button class="onglet" id="ongletGalerie" role="tab" aria-selected="false">🖼️ Ma galerie <span class="compte" id="compte"></span></button>
@@ -238,7 +238,7 @@ footer::before{content:"✦  ✦  ✦";display:block;font-style:normal;font-size
       <input id="titre" type="text" maxlength="60" placeholder="Mon beau tableau" autocomplete="off" enterkeyhint="done">
     </label>
     <label class="champ">Signature
-      <input id="signature" type="text" maxlength="30" placeholder="Votre nom" autocomplete="off" enterkeyhint="done">
+      <input id="signature" type="text" maxlength="30" placeholder="Lucette" autocomplete="off" enterkeyhint="done">
     </label>
     <div class="rangee deux empile">
       <button class="grand principal" id="btnAccrocher"><span class="ico">🖼️</span>Accrocher dans ma galerie</button>
@@ -863,7 +863,7 @@ $('#btnAllerPeindre').addEventListener('click',()=>montrer('atelier'));
 /* ---------- Démarrage ---------- */
 choisirPinceau(PINCEAUX[prefs.pinceau]?prefs.pinceau:'moyen');
 choisirCadre(PALETTES[prefs.cadre]?prefs.cadre:'or');
-champSig.value=prefs.signature||'';majCartel();
+champSig.value=prefs.signature===undefined?'Lucette':prefs.signature;majCartel();
 choisirModele(MODELES.some(m=>m.id===prefs.modele)?prefs.modele:'neige');
 majAnnuler();majCompte();
 window.__atelier={get source(){return source;},get peint(){return peint;},pile,Galerie,touche,PINCEAUX};   // pour les tests
