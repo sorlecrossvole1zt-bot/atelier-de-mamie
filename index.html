@@ -4,245 +4,272 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>L'atelier de Lucette</title>
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#5a2420">
 <meta name="description" content="Un atelier d'aquarelle, à faire du bout du doigt.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='40' fill='%23d2232a'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎨</text></svg>">
 <style>
-:root{--noir:#111;--rouge:#d2232a;--gris:#666;font-size:20px}
+:root{
+  --mur:#6e2e29; --mur-fonce:#451b18; --creme:#fbf5e8; --encre:#2b1d16;
+  --or:#d9b257; --or-clair:#f3dca0; --vert:#2f6b4f; --rouge:#a33a2c;
+  font-size:20px;
+}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
-body{margin:0;min-height:100vh;background:#fff;color:var(--noir);
-  font-family:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
-button{font:inherit;color:inherit}
-button:focus-visible,input:focus-visible{outline:4px solid var(--rouge);outline-offset:3px}
+body{
+  margin:0; min-height:100vh;
+  font-family:Georgia,"Iowan Old Style","Palatino Linotype",Palatino,"Times New Roman",serif;
+  color:var(--creme); background:var(--mur-fonce);
+  background-image:
+    radial-gradient(ellipse 75% 50% at 50% 22%, rgba(255,210,150,.22), transparent 70%),
+    radial-gradient(ellipse 120% 90% at 50% 30%, #84372f 0%, var(--mur) 45%, var(--mur-fonce) 100%);
+  background-attachment:fixed;
+  -webkit-tap-highlight-color:transparent;
+}
+body::before{ /* grain du mur */
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:0; opacity:.16;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .7 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+header,main{position:relative;z-index:1}
+main{padding-bottom:40px}
 
 /* En-tête */
-.entete{text-align:center;padding:22px 16px 0}
-header{border-bottom:2px solid var(--noir)}
-.entete h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:2.1rem;line-height:1.1;letter-spacing:-.01em}
-.entete h1 .point{color:var(--rouge)}
-.sous-titre{margin:6px 0 10px;color:var(--gris);font-size:.95rem}
-.onglets{display:flex;justify-content:center}
-.onglet{background:none;border:0;border-bottom:6px solid transparent;min-height:62px;padding:0 24px;
-  font-size:1.15rem;font-weight:700;color:var(--gris);cursor:pointer;display:flex;align-items:center;gap:8px}
-.onglet[aria-selected="true"]{color:var(--noir);border-bottom-color:var(--rouge)}
-.compte{display:inline-block;min-width:1.6em;padding:0 .4em;border-radius:1em;background:var(--rouge);color:#fff;font-size:.85em;line-height:1.6}
+.entete{text-align:center;padding:18px 12px 4px}
+.entete h1{margin:0 0 14px;font-weight:normal;font-size:1.9rem;letter-spacing:.03em;color:var(--or-clair);
+  text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.onglets{display:inline-grid;grid-template-columns:1fr 1fr;gap:10px;width:min(560px,100%)}
+.onglet{font:inherit;font-size:1.1rem;min-height:64px;border-radius:16px;cursor:pointer;
+  border:3px solid rgba(255,255,255,.18);background:rgba(0,0,0,.22);color:var(--creme)}
+.onglet[aria-selected="true"]{background:var(--creme);color:var(--encre);border-color:var(--or)}
+.compte{display:inline-block;min-width:1.6em;padding:0 .35em;margin-left:.2em;border-radius:1em;background:var(--rouge);color:#fff;font-size:.85em}
 .compte:empty{display:none}
 .compte.saute{animation:saute .6s ease}
 @keyframes saute{40%{transform:scale(1.5)}}
 
-/* Mise en page */
-.atelier{max-width:760px;margin:0 auto;padding:22px 14px 0;display:flex;flex-direction:column;gap:30px}
-.colonne{display:flex;flex-direction:column;gap:30px}
-@media (min-width:1000px){
-  .atelier{max-width:1400px;display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start;padding-top:30px}
-  .zone-toile{position:sticky;top:20px}
+/* Atelier */
+.atelier{display:grid;gap:18px;padding:14px 12px 10px;max-width:880px;margin:0 auto;
+  grid-template-columns:minmax(0,1fr);
+  grid-template-areas:"toile" "pinceaux" "modeles" "cadre" "cartel"}
+.zone-toile{grid-area:toile}
+.zone-pinceaux{grid-area:pinceaux}
+.zone-modeles{grid-area:modeles}
+.zone-cadre{grid-area:cadre}
+.zone-cartel{grid-area:cartel}
+@media (min-width:1100px){
+  .atelier{max-width:1560px;grid-template-columns:270px minmax(0,1fr) 300px;
+    grid-template-rows:auto 1fr;
+    grid-template-areas:"modeles toile pinceaux" "modeles cartel cadre";align-items:start}
+  .grille-modeles{grid-template-columns:1fr 1fr!important}
 }
-.bloc h2{margin:0 0 12px;font-size:.9rem;font-weight:700;text-transform:uppercase;letter-spacing:.1em;display:flex;align-items:center;gap:10px}
-.bloc h2::before{content:"";width:14px;height:14px;border-radius:50%;background:var(--rouge);flex:none}
 
-/* La feuille, son passe-partout et son cadre */
-.zone-toile{display:flex;flex-direction:column;align-items:center;--hmax:54vh}
-@media (min-width:1000px){
-  .zone-toile{--hmax:max(320px,calc(100vh - 300px))}
-  .entete{display:flex;align-items:flex-end;justify-content:space-between;text-align:left;padding:14px 32px 0;max-width:1400px;margin:0 auto;border-bottom:0}
-  header{border-bottom:2px solid var(--noir)}
-  .sous-titre{margin:2px 0 12px}
-}
-.cadre{--b:clamp(8px,1.5vw,16px);--pp:clamp(14px,3.4vw,40px);padding:var(--b);
-  width:min(100%,calc(var(--hmax) * var(--ratio,1.3333) + 2 * var(--b) + 2 * var(--pp)));
-  box-shadow:0 16px 34px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.12)}
-.passe{padding:var(--pp);background:#fcfbf8;box-shadow:inset 0 2px 5px rgba(0,0,0,.10)}
-.toile-wrap{position:relative;line-height:0;background:#fdfcf8;box-shadow:0 0 0 1px #d8d3c8,0 0 0 4px #fff,0 0 0 5px #e4e0d7}
-#toile{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.4}
-.signature-vue{position:absolute;right:3.5%;bottom:3%;pointer-events:none;line-height:1;white-space:nowrap;
+.panneau{background:rgba(25,8,6,.32);border:1px solid rgba(255,230,190,.10);border-radius:18px;padding:14px}
+.panneau h2{margin:0 0 12px;font-weight:normal;font-size:1.1rem;color:var(--or-clair);letter-spacing:.02em}
+
+/* La toile et son cadre */
+.zone-toile{display:flex;flex-direction:column;align-items:center;--hmax:60vh}
+@media (min-width:1100px){.zone-toile{--hmax:72vh}}
+.cadre{--b:clamp(14px,3.4vw,36px);position:relative;padding:var(--b);border-radius:2px;
+  width:min(100%, calc(var(--hmax) * var(--ratio,1.3333) + 2 * var(--b)));
+  box-shadow:0 26px 46px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35)}
+.toile-wrap{position:relative;line-height:0;box-shadow:0 0 0 2px rgba(0,0,0,.35);background:#f8f4ea}
+.toile-wrap::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 10px rgba(0,0,0,.45)}
+#toile{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.45}
+.signature-vue{position:absolute;right:3.5%;bottom:3%;pointer-events:none;line-height:1;
   font-family:"Snell Roundhand","Segoe Script","Brush Script MT","Apple Chancery","Lucida Handwriting",cursive;
-  color:rgba(30,30,30,.9);text-shadow:0 0 2px rgba(255,255,255,.9),0 0 5px rgba(255,255,255,.7)}
-.astuce{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
-  pointer-events:none;font-size:1.25rem;font-weight:700;line-height:1.3;text-align:center;padding:0 10%;transition:opacity .5s}
-.astuce .goutte{width:38px;height:38px;border-radius:50%;background:var(--rouge);opacity:.85;animation:glisse 2.4s ease-in-out infinite}
+  color:rgba(60,28,16,.92);white-space:nowrap;
+  text-shadow:0 0 2px rgba(255,248,230,.9),0 0 5px rgba(255,248,230,.7)}
+.astuce{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
+  pointer-events:none;color:#5a4636;font-size:1.25rem;line-height:1.3;text-align:center;padding:0 10%;transition:opacity .5s}
+.astuce .main{font-size:2.6rem;animation:glisse 2.4s ease-in-out infinite}
 .astuce.cache{opacity:0}
-@keyframes glisse{0%,100%{transform:translateX(-60px)}50%{transform:translateX(60px)}}
+@keyframes glisse{0%,100%{transform:translate(-40px,0) rotate(-8deg)}50%{transform:translate(40px,10px) rotate(8deg)}}
 
-.cadre-noir{background:#141414}
-.cadre-blanc{background:#fff;box-shadow:0 16px 34px rgba(0,0,0,.16),0 2px 6px rgba(0,0,0,.12),inset 0 0 0 1px #cfcfcf}
-.cadre-bois{background:linear-gradient(135deg,#b89066,#e2c9a2 45%,#c9a77c 75%,#b08458)}
-.cadre-or{background:linear-gradient(135deg,#a8862e,#ecd27c 40%,#b8953b 70%,#e6c86a)}
+.cadre-or{background:linear-gradient(135deg,#6b4e12 0%,#e8c766 16%,#a57b28 33%,#f7e08e 50%,#8a6519 68%,#e1bd5c 84%,#5e440f 100%);
+  box-shadow:0 26px 46px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35),inset 0 0 0 2px #4f3a0e,inset 0 0 0 6px #d8b45a,inset 0 0 0 8px #6a4d12}
+.cadre-bois{background:repeating-linear-gradient(100deg,rgba(0,0,0,.10) 0 2px,transparent 2px 9px),
+  linear-gradient(135deg,#4a2c14 0%,#8a5a2e 28%,#6a4122 55%,#a8743f 78%,#3e2410 100%);
+  box-shadow:0 26px 46px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35),inset 0 0 0 3px #2e1a0b,inset 0 0 0 7px #7a4c26}
+.cadre-blanc{background:linear-gradient(135deg,#d6cfc2 0%,#fbf9f4 30%,#e8e3d8 60%,#ffffff 85%,#cfc8bb 100%);
+  box-shadow:0 26px 46px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35),inset 0 0 0 2px #bdb4a4}
+.cadre-noir{background:linear-gradient(135deg,#050505 0%,#3d3d3d 30%,#141414 60%,#4a4a4a 85%,#0a0a0a 100%);
+  box-shadow:0 26px 46px rgba(0,0,0,.55),0 6px 12px rgba(0,0,0,.35),inset 0 0 0 2px #000,inset 0 0 0 5px #3a3a3a}
 
-.legende{margin-top:18px;text-align:center;font-size:.95rem;line-height:1.4;color:var(--gris)}
-.legende em{display:block;font-family:Georgia,serif;font-size:1.15rem;color:var(--noir)}
+.plaque{margin-top:22px;background:linear-gradient(#f7efdc,#e9dcc0);color:#3a2a20;padding:8px 22px;border-radius:3px;
+  box-shadow:0 3px 8px rgba(0,0,0,.4);text-align:center;font-size:.95rem;line-height:1.35;max-width:90%}
+.plaque em{font-size:1.05rem}
 
 /* Boutons */
-.grille{display:grid;gap:10px}
-.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.plein{grid-column:1/-1}
-.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
-.g6 .choix{grid-column:span 2}
-@media (max-width:480px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.btn{min-height:64px;padding:10px 12px;border:2px solid var(--noir);border-radius:12px;background:#fff;color:var(--noir);
-  font-size:1.05rem;font-weight:700;line-height:1.15;text-align:center;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:10px;transition:background .15s,color .15s}
-.btn:active{transform:translateY(2px)}
-.btn svg{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.btn-noir{background:var(--noir);color:#fff}
-.btn-rouge{background:var(--rouge);border-color:var(--rouge);color:#fff}
-.btn[aria-disabled="true"]{opacity:.35}
-.btn.actif{background:var(--rouge);border-color:var(--rouge);color:#fff}
-.choix{flex-direction:column;gap:8px}
-.choix[aria-pressed="true"]{background:var(--noir);color:#fff}
-.pastille{display:block;border-radius:50%;background:currentColor;width:var(--d);height:var(--d)}
+button{font:inherit}
+.rangee{display:grid;gap:10px}
+.rangee + .rangee{margin-top:12px}
+.trois{grid-template-columns:repeat(3,minmax(0,1fr))}
+.quatre{grid-template-columns:repeat(4,minmax(0,1fr))}
+.deux{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:520px){.quatre{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.deux.empile{grid-template-columns:1fr}}
+@media (min-width:1100px){.zone-pinceaux .actions,.zone-cadre .quatre{grid-template-columns:1fr 1fr}
+  .zone-pinceaux .actions .action:first-child{grid-column:1/-1}}
+
+.choix,.action,.grand{position:relative;min-height:66px;padding:10px 8px;border-radius:16px;cursor:pointer;
+  border:3px solid transparent;background:var(--creme);color:var(--encre);font-size:1rem;line-height:1.15;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;
+  box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,background .2s}
+.choix:active,.action:active,.grand:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.28)}
+.choix[aria-pressed="true"]{border-color:var(--or);background:#fff1c9;box-shadow:0 0 0 3px rgba(243,220,160,.7),0 4px 0 rgba(0,0,0,.28)}
+.choix[aria-pressed="true"]::after{content:"✓";position:absolute;top:-10px;right:-10px;width:30px;height:30px;border-radius:50%;
+  background:var(--vert);color:#fff;font-size:18px;line-height:30px;font-weight:bold;box-shadow:0 2px 4px rgba(0,0,0,.4)}
+.action .ico,.grand .ico{font-size:1.5rem;line-height:1}
+.action[aria-disabled="true"]{opacity:.45}
+.action.actif{background:#ffe3a3;border-color:var(--or)}
+.pastille{display:block;border-radius:50%;background:radial-gradient(circle at 35% 35%,#d9a05a,#8a4a1f);width:var(--d);height:var(--d)}
+.principal{background:var(--vert);color:#fff}
+.danger{background:var(--rouge);color:#fff}
+button:focus-visible,.choix:focus-visible{outline:4px solid #ffd76a;outline-offset:3px}
 
 /* Modèles */
-.modele{flex-direction:column;padding:6px 6px 10px;font-size:.9rem;gap:6px;justify-content:flex-start}
-.modele canvas,.modele .vignette{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#f2f2f2}
-.modele[aria-pressed="true"]{background:#fff;color:var(--noir);border-color:var(--rouge);box-shadow:0 0 0 3px var(--rouge)}
-.modele-photo{font-size:.85rem}
-.modele-photo .vignette{display:flex;align-items:center;justify-content:center}
-.modele-photo .vignette svg{width:44px;height:44px}
-.petit{margin:10px 2px 0;font-size:.85rem;color:var(--gris);text-align:center}
+.grille-modeles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.modele{padding:6px 6px 10px;font-size:.9rem}
+.modele canvas,.modele .vignette{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:8px;
+  box-shadow:0 0 0 3px #c9a24a,0 2px 6px rgba(0,0,0,.35);background:#e7dfcf}
+.modele-photo{grid-column:span 2;flex-direction:row;gap:14px;font-size:1.05rem;min-height:76px}
+@media (min-width:1100px){.modele-photo{grid-column:span 1;flex-direction:column;gap:6px;font-size:.9rem}.modele-photo .vignette{width:100%}}
+.modele-photo .vignette{width:96px;flex:none;display:flex;align-items:center;justify-content:center;font-size:2rem;line-height:1}
+.petit{margin:10px 2px 0;font-size:.85rem;opacity:.85;text-align:center}
 
 /* Cadres */
 .choix-cadre{font-size:.95rem}
-.mini{width:56px;height:42px;padding:5px;border:1px solid #bbb}
-.choix[aria-pressed="true"] .mini{border-color:#fff;outline:1px solid #fff}
-.mini span{display:block;width:100%;height:100%;background:#fcfbf8;padding:6px}
-.mini span::after{content:"";display:block;width:100%;height:100%;background:linear-gradient(135deg,#f2b84b,#d2232a 55%,#3e5f9e)}
+.mini{width:62px;height:46px;padding:9px;border-radius:2px}
+.mini span{display:block;width:100%;height:100%;background:linear-gradient(135deg,#9fc1e0,#f5d9a0 60%,#86b06a)}
+.mini.cadre-or,.mini.cadre-bois,.mini.cadre-blanc,.mini.cadre-noir{box-shadow:0 2px 4px rgba(0,0,0,.4)}
 
-/* Champs */
-.champ{display:block;margin-bottom:14px;font-weight:700;font-size:1rem}
-.champ input{display:block;width:100%;margin-top:6px;font:inherit;font-weight:400;font-size:1.15rem;padding:14px;
-  border:2px solid var(--noir);border-radius:10px;background:#fff;color:var(--noir)}
-.champ input:focus{outline:none;box-shadow:0 0 0 3px var(--rouge)}
-.finir .grille+.grille{margin-top:16px}
+/* Cartel */
+.champ{display:block;margin-bottom:12px;font-size:1rem}
+.champ input{display:block;width:100%;margin-top:6px;font:inherit;font-size:1.1rem;padding:14px 14px;border-radius:12px;
+  border:3px solid #c9b48a;background:#fffdf7;color:var(--encre)}
+.champ input:focus{outline:none;border-color:var(--or);box-shadow:0 0 0 3px rgba(243,220,160,.6)}
+.grand{min-height:72px;font-size:1.05rem}
 
 /* Galerie */
-.galerie{padding:30px 16px 0;max-width:1400px;margin:0 auto}
-.mur-galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),440px));justify-content:center;gap:50px 44px;align-items:end}
+.galerie{padding:18px 14px 10px;max-width:1400px;margin:0 auto}
+.mur-galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),440px));justify-content:center;gap:44px 40px;align-items:end}
 .oeuvre{margin:0;display:flex;flex-direction:column;align-items:center}
-.oeuvre .cadre{--b:clamp(8px,1.4vw,14px);--pp:clamp(14px,2.6vw,30px);width:100%}
+.oeuvre .cadre{--b:clamp(14px,2.6vw,26px);width:100%}
 .oeuvre img{display:block;width:100%;height:auto;cursor:zoom-in}
-.oeuvre .legende{margin:16px 0 14px}
-.oeuvre .grille{width:100%}
-.vide{text-align:center;font-size:1.25rem;padding:50px 10px}
-.vide .btn{display:inline-flex;margin-top:20px;padding:10px 30px}
+.oeuvre .plaque{margin:18px 0 14px}
+.oeuvre .rangee{width:100%}
+.vide{text-align:center;font-size:1.2rem;padding:40px 10px}
+.vide .grand{display:inline-flex;margin-top:18px;padding:10px 28px}
 
-footer{margin:60px auto 0;max-width:1400px;border-top:2px solid var(--noir);text-align:center;padding:30px 16px 44px;
-  font-family:Georgia,serif;font-style:italic;font-size:1.2rem;color:var(--rouge)}
 
 /* Messages et fenêtres */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;z-index:20;pointer-events:none;
-  background:var(--noir);color:#fff;padding:16px 22px;border-left:8px solid var(--rouge);border-radius:10px;font-size:1.1rem;font-weight:700;
-  box-shadow:0 8px 24px rgba(0,0,0,.3);transition:.35s;width:max-content;max-width:calc(100% - 32px);text-align:center}
+  background:var(--creme);color:var(--encre);padding:16px 24px;border-radius:16px;font-size:1.1rem;text-align:center;
+  box-shadow:0 8px 24px rgba(0,0,0,.5);border:3px solid var(--or);transition:.35s;width:max-content;max-width:calc(100% - 32px)}
 .toast.vu{opacity:1;transform:translate(-50%,0)}
-.modale{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:18px}
-.boite{background:#fff;border:2px solid var(--noir);border-radius:14px;padding:26px;max-width:460px;width:100%;text-align:center;font-size:1.2rem;font-weight:700}
-.boite p{margin:0 0 22px}
-.visionneuse{position:fixed;inset:0;z-index:30;background:rgba(255,255,255,.97);display:flex;flex-direction:column;gap:20px;align-items:center;justify-content:center;padding:18px}
-.visionneuse .cadre{--hmax:72vh;--b:clamp(8px,1.5vw,16px);--pp:clamp(14px,3vw,40px)}
+.modale,.visionneuse{position:fixed;inset:0;z-index:30;background:rgba(20,6,4,.78);display:flex;align-items:center;justify-content:center;padding:18px}
+.boite{background:var(--creme);color:var(--encre);border-radius:20px;padding:24px;max-width:460px;width:100%;text-align:center;
+  box-shadow:0 20px 50px rgba(0,0,0,.6);font-size:1.15rem}
+.boite p{margin:0 0 20px}
+.visionneuse{flex-direction:column;gap:18px}
+.visionneuse .cadre{--hmax:74vh;--b:clamp(14px,3vw,36px)}
 .visionneuse img{display:block;width:100%;height:auto}
-.visionneuse .btn{padding:10px 44px}
+.visionneuse .grand{padding:10px 40px}
 </style>
 </head>
 <body>
 
-<header><div class="entete">
-  <div class="titre-bloc">
-    <h1>L'atelier de Lucette<span class="point">.</span></h1>
-    <p class="sous-titre">Des aquarelles du bout du doigt</p>
-  </div>
+<header class="entete">
+  <h1>L'atelier de Lucette</h1>
   <nav class="onglets" role="tablist">
-    <button class="onglet" id="ongletAtelier" role="tab" aria-selected="true">Peindre</button>
-    <button class="onglet" id="ongletGalerie" role="tab" aria-selected="false">Ma galerie <span class="compte" id="compte"></span></button>
+    <button class="onglet" id="ongletAtelier" role="tab" aria-selected="true">🖌️ Peindre</button>
+    <button class="onglet" id="ongletGalerie" role="tab" aria-selected="false">🖼️ Ma galerie <span class="compte" id="compte"></span></button>
   </nav>
-</div></header>
+</header>
 
 <main id="vueAtelier" class="atelier">
-  <section class="zone-toile" aria-label="La feuille">
-    <div class="cadre cadre-noir" id="cadre">
-      <div class="passe">
-        <div class="toile-wrap" id="toileWrap">
-          <canvas id="toile" width="1000" height="750" aria-label="Feuille à peindre"></canvas>
-          <div class="grain" id="grain"></div>
-          <div class="signature-vue" id="signatureVue"></div>
-          <div class="astuce" id="astuce"><span class="goutte"></span><span id="astuceTexte">Passez le doigt sur la feuille</span></div>
-        </div>
+  <section class="zone-toile" aria-label="La toile">
+    <div class="cadre cadre-or" id="cadre">
+      <div class="toile-wrap" id="toileWrap">
+        <canvas id="toile" width="1000" height="750" aria-label="Toile à peindre"></canvas>
+        <div class="grain" id="grain"></div>
+        <div class="signature-vue" id="signatureVue"></div>
+        <div class="astuce" id="astuce"><span class="main">👆</span><span id="astuceTexte">Passez le doigt sur la toile</span></div>
       </div>
     </div>
-    <div class="legende" id="plaque"><em>Sans titre</em></div>
+    <div class="plaque" id="plaque"><em>Sans titre</em></div>
   </section>
 
-  <div class="colonne">
-    <section class="bloc" aria-label="Pinceau">
-      <h2>Le pinceau</h2>
-      <div class="grille g6" id="pinceaux">
-        <button class="btn choix" data-pinceau="large" aria-pressed="false"><span class="pastille" style="--d:30px"></span>Gros</button>
-        <button class="btn choix" data-pinceau="moyen" aria-pressed="true"><span class="pastille" style="--d:18px"></span>Moyen</button>
-        <button class="btn choix" data-pinceau="fin" aria-pressed="false"><span class="pastille" style="--d:8px"></span>Fin</button>
-        <button class="btn btn-noir plein" id="btnAuto"><svg viewBox="0 0 24 24"><path d="M4 20 15 9"/><path d="M15 3v4M13 5h4M20 9v3M18.5 10.5h3M9 3.5v2M8 4.5h2"/></svg><span id="btnAutoTexte">Peindre tout seul</span></button>
-        <button class="btn" id="btnAnnuler" aria-disabled="true" style="grid-column:span 3"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler</button>
-        <button class="btn" id="btnBlanche" style="grid-column:span 3"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1"/></svg>Feuille blanche</button>
-      </div>
-    </section>
+  <section class="panneau zone-pinceaux" aria-label="Pinceaux">
+    <h2>Le pinceau</h2>
+    <div class="rangee trois" id="pinceaux">
+      <button class="choix" data-pinceau="large" aria-pressed="false"><span class="pastille" style="--d:38px"></span>Large</button>
+      <button class="choix" data-pinceau="moyen" aria-pressed="true"><span class="pastille" style="--d:24px"></span>Moyen</button>
+      <button class="choix" data-pinceau="fin" aria-pressed="false"><span class="pastille" style="--d:12px"></span>Fin</button>
+    </div>
+    <div class="rangee trois actions">
+      <button class="action" id="btnAuto"><span class="ico">✨</span><span id="btnAutoTexte">Peindre tout seul</span></button>
+      <button class="action" id="btnAnnuler" aria-disabled="true"><span class="ico">↩️</span>Annuler</button>
+      <button class="action" id="btnBlanche"><span class="ico">⬜</span>Toile blanche</button>
+    </div>
+  </section>
 
-    <section class="bloc" aria-label="Modèles">
-      <h2>Le modèle</h2>
-      <div class="grille g2" id="modeles"></div>
-      <input type="file" accept="image/*" id="fichierPhoto" hidden>
-      <p class="petit">La photo reste sur cet appareil.</p>
-    </section>
+  <section class="panneau zone-modeles" aria-label="Modèles">
+    <h2>Le modèle</h2>
+    <div class="grille-modeles" id="modeles"></div>
+    <input type="file" accept="image/*" id="fichierPhoto" hidden>
+    <p class="petit">La photo reste sur cet appareil.</p>
+  </section>
 
-    <section class="bloc finir" aria-label="Signer et accrocher">
-      <h2>Signer et accrocher</h2>
-      <label class="champ">Titre
-        <input id="titre" type="text" maxlength="60" placeholder="Mon aquarelle" autocomplete="off" enterkeyhint="done">
-      </label>
-      <label class="champ">Signature
-        <input id="signature" type="text" maxlength="30" placeholder="Lucette" autocomplete="off" enterkeyhint="done">
-      </label>
-      <p class="champ" style="margin:0 0 6px">Cadre</p>
-      <div class="grille g4" id="cadres">
-        <button class="btn choix choix-cadre" data-cadre="noir" aria-pressed="true"><span class="mini cadre-noir"><span></span></span>Noir</button>
-        <button class="btn choix choix-cadre" data-cadre="blanc" aria-pressed="false"><span class="mini cadre-blanc"><span></span></span>Blanc</button>
-        <button class="btn choix choix-cadre" data-cadre="bois" aria-pressed="false"><span class="mini cadre-bois"><span></span></span>Bois</button>
-        <button class="btn choix choix-cadre" data-cadre="or" aria-pressed="false"><span class="mini cadre-or"><span></span></span>Doré</button>
-      </div>
-      <div class="grille">
-        <button class="btn btn-rouge" id="btnAccrocher"><svg viewBox="0 0 24 24"><rect x="4" y="9" width="16" height="11"/><path d="M8 9l4-5 4 5"/></svg>Accrocher dans ma galerie</button>
-        <button class="btn" id="btnTelecharger"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Télécharger</button>
-      </div>
-    </section>
-  </div>
+  <section class="panneau zone-cadre" aria-label="Cadres">
+    <h2>Le cadre</h2>
+    <div class="rangee quatre" id="cadres">
+      <button class="choix choix-cadre" data-cadre="or" aria-pressed="true"><span class="mini cadre-or"><span></span></span>Doré</button>
+      <button class="choix choix-cadre" data-cadre="bois" aria-pressed="false"><span class="mini cadre-bois"><span></span></span>Bois</button>
+      <button class="choix choix-cadre" data-cadre="blanc" aria-pressed="false"><span class="mini cadre-blanc"><span></span></span>Blanc</button>
+      <button class="choix choix-cadre" data-cadre="noir" aria-pressed="false"><span class="mini cadre-noir"><span></span></span>Noir</button>
+    </div>
+  </section>
+
+  <section class="panneau zone-cartel" aria-label="Titre et signature">
+    <h2>Titre et signature</h2>
+    <label class="champ">Titre du tableau
+      <input id="titre" type="text" maxlength="60" placeholder="Mon beau tableau" autocomplete="off" enterkeyhint="done">
+    </label>
+    <label class="champ">Signature
+      <input id="signature" type="text" maxlength="30" placeholder="Lucette" autocomplete="off" enterkeyhint="done">
+    </label>
+    <div class="rangee deux empile">
+      <button class="grand principal" id="btnAccrocher"><span class="ico">🖼️</span>Accrocher dans ma galerie</button>
+      <button class="grand" id="btnTelecharger"><span class="ico">⬇️</span>Télécharger</button>
+    </div>
+  </section>
 </main>
 
 <main id="vueGalerie" class="galerie" hidden>
   <div class="mur-galerie" id="murGalerie"></div>
   <div class="vide" id="galerieVide" hidden>
     Votre galerie est encore vide.<br>
-    <button class="btn btn-rouge" id="btnAllerPeindre">Aller peindre</button>
+    <button class="grand principal" id="btnAllerPeindre"><span class="ico">🖌️</span>Aller peindre</button>
   </div>
 </main>
-
-<footer>Un petit avant-goût de Noël, de la part d'Édouard</footer>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <div class="modale" id="modale" hidden>
   <div class="boite" role="dialog" aria-modal="true">
     <p id="modaleTexte"></p>
-    <div class="grille g2">
-      <button class="btn btn-rouge" id="modaleOui">Oui</button>
-      <button class="btn" id="modaleNon">Non</button>
+    <div class="rangee deux">
+      <button class="grand danger" id="modaleOui">Oui</button>
+      <button class="grand" id="modaleNon">Non</button>
     </div>
   </div>
 </div>
 
 <div class="visionneuse" id="visionneuse" hidden>
-  <div class="cadre" id="visionCadre"><div class="passe"><div class="toile-wrap"><img id="visionImg" alt=""></div></div></div>
-  <button class="btn btn-noir" id="visionFermer">Fermer</button>
+  <div class="cadre" id="visionCadre"><div class="toile-wrap"><img id="visionImg" alt=""></div></div>
+  <button class="grand" id="visionFermer">Fermer</button>
 </div>
 
 <script>
@@ -668,7 +695,7 @@ function arreterAuto(){if(!auto)return;auto=null;$('#btnAuto').classList.remove(
 
 /* ---------- Astuce, signature, papier ---------- */
 const tactile=matchMedia('(pointer: coarse)').matches;
-$('#astuceTexte').textContent=tactile?'Passez le doigt sur la feuille':'Cliquez et glissez sur la feuille';
+$('#astuceTexte').textContent=tactile?'Passez le doigt sur la toile':'Cliquez et glissez sur la toile';
 function majAstuce(){$('#astuce').classList.toggle('cache',peint);}
 
 const TG=256;   // texture du papier à grain
@@ -693,12 +720,12 @@ function sauverPrefs(){try{localStorage.setItem(CLE_PREFS,JSON.stringify(prefs))
 
 /* ---------- Pinceaux, cadres, légende ---------- */
 function choisirPinceau(id){pinceau=id;document.querySelectorAll('[data-pinceau]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pinceau===id?'true':'false'));prefs.pinceau=id;sauverPrefs();}
-let cadre='noir';
+let cadre='or';
 function choisirCadre(id){cadre=id;$('#cadre').className='cadre cadre-'+id;document.querySelectorAll('[data-cadre]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.cadre===id?'true':'false'));prefs.cadre=id;sauverPrefs();}
 document.querySelectorAll('[data-pinceau]').forEach(b=>b.addEventListener('click',()=>choisirPinceau(b.dataset.pinceau)));
 document.querySelectorAll('[data-cadre]').forEach(b=>b.addEventListener('click',()=>choisirCadre(b.dataset.cadre)));
 const champTitre=$('#titre'),champSig=$('#signature');
-function remplirLegende(el,titre,ligne){el.textContent='';const em=document.createElement('em');em.textContent=titre||'Sans titre';el.appendChild(em);if(ligne)el.appendChild(document.createTextNode(ligne));}
+function remplirLegende(el,titre,ligne){el.textContent='';const em=document.createElement('em');em.textContent=titre||'Sans titre';el.appendChild(em);if(ligne){el.appendChild(document.createElement('br'));el.appendChild(document.createTextNode(ligne));}}
 function majCartel(){
   const t=champTitre.value.trim(),s=champSig.value.trim();
   remplirLegende($('#plaque'),t,s?s+', '+new Date().getFullYear():'');
@@ -715,13 +742,13 @@ $('#btnAuto').addEventListener('click',lancerAuto);
 /* ---------- Vignettes des modèles et photo ---------- */
 const grille=$('#modeles');
 for(const m of MODELES){
-  const b=document.createElement('button');b.className='btn modele';b.dataset.modele=m.id;b.setAttribute('aria-pressed','false');
+  const b=document.createElement('button');b.className='choix modele';b.dataset.modele=m.id;b.setAttribute('aria-pressed','false');
   const v=document.createElement('canvas');v.width=200;v.height=150;const vg=v.getContext('2d'),s=sourceModele(m.id).cv;
   const k=Math.max(200/s.width,150/s.height);vg.drawImage(s,(200-s.width*k)/2,(150-s.height*k)/2,s.width*k,s.height*k);
   b.appendChild(v);b.appendChild(document.createTextNode(m.nom));b.addEventListener('click',()=>choisirModele(m.id));grille.appendChild(b);
 }
-const bPhoto=document.createElement('button');bPhoto.className='btn modele modele-photo';bPhoto.dataset.modele='photo';bPhoto.setAttribute('aria-pressed','false');
-bPhoto.innerHTML='<span class="vignette"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/></svg></span><span>Une photo</span>';
+const bPhoto=document.createElement('button');bPhoto.className='choix modele modele-photo';bPhoto.dataset.modele='photo';bPhoto.setAttribute('aria-pressed','false');
+bPhoto.innerHTML='<span class="vignette">📷</span><span>Peindre une photo</span>';
 bPhoto.addEventListener('click',()=>$('#fichierPhoto').click());grille.appendChild(bPhoto);
 
 $('#fichierPhoto').addEventListener('change',async e=>{
@@ -755,17 +782,16 @@ function imagePeinture(){
     g.shadowBlur=0;g.fillStyle='rgba(30,30,30,.9)';g.fillText(s,W*.965,H*.962);}
   return c;
 }
-const FONDS={noir:['#0d0d0d','#2a2a2a','#141414','#1e1e1e'],blanc:['#ececec','#ffffff','#f5f5f5','#ffffff'],
-  bois:['#b89066','#e2c9a2','#c9a77c','#b08458'],or:['#a8862e','#ecd27c','#b8953b','#e6c86a']};
+const PALETTES={or:['#5e440f','#e8c766','#a57b28','#f7e08e','#6b4e12'],bois:['#2e1a0b','#8a5a2e','#6a4122','#a8743f','#3e2410'],
+  blanc:['#bdb4a4','#fbf9f4','#e8e3d8','#ffffff','#cfc8bb'],noir:['#000000','#3d3d3d','#141414','#4a4a4a','#050505']};
 function imageEncadree(src,type){
-  const w=src.width,h=src.height,M=Math.max(w,h),b=Math.round(M*.035),m=Math.round(M*.08),W=w+2*(b+m),H=h+2*(b+m);
-  const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d'),pal=FONDS[type]||FONDS.noir;
-  const l=g.createLinearGradient(0,0,W,H);pal.forEach((col,i)=>l.addColorStop(i/(pal.length-1),col));g.fillStyle=l;g.fillRect(0,0,W,H);
-  g.strokeStyle='rgba(0,0,0,.25)';g.lineWidth=2;g.strokeRect(1,1,W-2,H-2);
-  g.fillStyle='#fcfbf8';g.fillRect(b,b,W-2*b,H-2*b);                                   // passe-partout
-  g.strokeStyle='rgba(0,0,0,.10)';g.lineWidth=6;g.strokeRect(b+3,b+3,W-2*b-6,H-2*b-6);
-  g.fillStyle='#ffffff';g.fillRect(b+m-6,b+m-6,w+12,h+12);g.strokeStyle='#d8d3c8';g.lineWidth=2;g.strokeRect(b+m-6,b+m-6,w+12,h+12);
-  g.drawImage(src,b+m,b+m);
+  const w=src.width,h=src.height,b=Math.round(Math.max(w,h)*.075),W=w+2*b,H=h+2*b,c=document.createElement('canvas');c.width=W;c.height=H;
+  const g=c.getContext('2d'),pal=PALETTES[type]||PALETTES.or;
+  const cote=(pts,x0,y0,x1,y1,ombre)=>{const l=g.createLinearGradient(x0,y0,x1,y1);pal.forEach((col,i)=>l.addColorStop(i/(pal.length-1),col));poly(g,pts,l);if(ombre)poly(g,pts,ombre);};
+  cote([0,0,W,0,W-b,b,b,b],0,0,0,b,'rgba(255,255,255,.06)');cote([0,0,b,b,b,H-b,0,H],0,0,b,0,'rgba(255,255,255,.03)');
+  cote([W,0,W,H,W-b,H-b,W-b,b],W,0,W-b,0,'rgba(0,0,0,.14)');cote([0,H,W,H,W-b,H-b,b,H-b],0,H,0,H-b,'rgba(0,0,0,.2)');
+  if(type==='bois'){const R=mulberry32(3);g.globalAlpha=.14;for(let i=0;i<160;i++){const o=R()*b;trait(g,b,o,W-b,o+rr(R,-2,2),1,'#000');trait(g,o,b,o+rr(R,-2,2),H-b,1,'#000');trait(g,b,H-o,W-b,H-o,1,'#000');trait(g,W-o,b,W-o,H-b,1,'#000');}g.globalAlpha=1;}
+  g.drawImage(src,b,b);g.strokeStyle='rgba(0,0,0,.4)';g.lineWidth=4;g.strokeRect(b-2,b-2,w+4,h+4);
   return c;
 }
 const nomFichier=t=>((t||'Mon aquarelle').replace(/[\\/:*?"<>|]+/g,' ').trim()||'Mon aquarelle')+'.jpg';
@@ -801,7 +827,7 @@ async function majCompte(saute){const n=(await Galerie.tous()).length,c=$('#comp
   if(saute){c.classList.remove('saute');void c.offsetWidth;c.classList.add('saute');}}
 
 $('#btnAccrocher').addEventListener('click',async()=>{
-  if(!peint){toast('Peignez d’abord un peu la feuille');return;}
+  if(!peint){toast('Peignez d’abord un peu la toile 🙂');return;}
   arreterAuto();
   const t={image:imagePeinture().toDataURL('image/jpeg',.9),cadre,titre:champTitre.value.trim(),signature:champSig.value.trim(),
     date:new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),w:toile.width,h:toile.height};
@@ -809,32 +835,28 @@ $('#btnAccrocher').addEventListener('click',async()=>{
   catch(e){console.error(e);toast('Plus de place pour accrocher ce tableau.');}
 });
 $('#btnTelecharger').addEventListener('click',()=>{
-  if(!peint){toast('Peignez d’abord un peu la feuille');return;}
+  if(!peint){toast('Peignez d’abord un peu la toile 🙂');return;}
   enregistrer(imageEncadree(imagePeinture(),cadre),champTitre.value.trim()).catch(e=>{console.error(e);toast('Le téléchargement n’a pas marché.');});
 });
 
-const ICO_TELE='<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
-const ICO_DECR='<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>';
-function encadrer(cad,img){const pa=document.createElement('div');pa.className='passe';const wrap=document.createElement('div');wrap.className='toile-wrap';
-  wrap.appendChild(img);pa.appendChild(wrap);cad.appendChild(pa);}
 async function afficherGalerie(){
   const liste=(await Galerie.tous()).slice().reverse(),mur=$('#murGalerie');mur.textContent='';
   $('#galerieVide').hidden=liste.length>0;
   for(const t of liste){
     const fig=document.createElement('figure');fig.className='oeuvre';
-    const cad=document.createElement('div');cad.className='cadre cadre-'+(FONDS[t.cadre]?t.cadre:'noir');
+    const cad=document.createElement('div');cad.className='cadre cadre-'+(PALETTES[t.cadre]?t.cadre:'or');
     const img=document.createElement('img');img.src=t.image;img.alt=t.titre||'Sans titre';img.loading='lazy';
-    img.addEventListener('click',()=>ouvrirVision(t));encadrer(cad,img);fig.appendChild(cad);
-    const lg=document.createElement('figcaption');lg.className='legende';remplirLegende(lg,t.titre,[t.signature,t.date].filter(Boolean).join(', '));fig.appendChild(lg);
-    const r=document.createElement('div');r.className='grille g2';
-    const bt=document.createElement('button');bt.className='btn';bt.innerHTML=ICO_TELE+'Télécharger';
+    img.addEventListener('click',()=>ouvrirVision(t));const wrap=document.createElement('div');wrap.className='toile-wrap';wrap.appendChild(img);cad.appendChild(wrap);fig.appendChild(cad);
+    const lg=document.createElement('figcaption');lg.className='plaque';remplirLegende(lg,t.titre,[t.signature,t.date].filter(Boolean).join(', '));fig.appendChild(lg);
+    const r=document.createElement('div');r.className='rangee deux';
+    const bt=document.createElement('button');bt.className='action';bt.innerHTML='<span class="ico">⬇️</span>Télécharger';
     bt.addEventListener('click',async()=>{try{const i=await chargerDataURL(t.image);const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;c.getContext('2d').drawImage(i,0,0);await enregistrer(imageEncadree(c,t.cadre),t.titre);}catch(e){console.error(e);toast('Le téléchargement n’a pas marché.');}});
-    const bd=document.createElement('button');bd.className='btn';bd.innerHTML=ICO_DECR+'Décrocher';
+    const bd=document.createElement('button');bd.className='action';bd.innerHTML='<span class="ico">🪝</span>Décrocher';
     bd.addEventListener('click',async()=>{if(await demander(`Décrocher « ${t.titre||'Sans titre'} » ?`,'Oui, décrocher','Non, le garder')){await Galerie.retirer(t.id);await majCompte();afficherGalerie();toast('Le tableau est décroché.');}});
     r.appendChild(bt);r.appendChild(bd);fig.appendChild(r);mur.appendChild(fig);
   }
 }
-function ouvrirVision(t){const v=$('#visionneuse');$('#visionCadre').className='cadre cadre-'+(FONDS[t.cadre]?t.cadre:'noir');$('#visionCadre').style.setProperty('--ratio',(t.w/t.h)||1.3333);
+function ouvrirVision(t){const v=$('#visionneuse');$('#visionCadre').className='cadre cadre-'+(PALETTES[t.cadre]?t.cadre:'or');$('#visionCadre').style.setProperty('--ratio',(t.w/t.h)||1.3333);
   $('#visionImg').src=t.image;$('#visionImg').alt=t.titre||'';v.hidden=false;}
 $('#visionneuse').addEventListener('click',()=>{$('#visionneuse').hidden=true;});
 
@@ -857,7 +879,7 @@ $('#btnAllerPeindre').addEventListener('click',()=>montrer('atelier'));
 
 /* ---------- Démarrage ---------- */
 choisirPinceau(PINCEAUX[prefs.pinceau]?prefs.pinceau:'moyen');
-choisirCadre(FONDS[prefs.cadre]?prefs.cadre:'noir');
+choisirCadre(PALETTES[prefs.cadre]?prefs.cadre:'or');
 champSig.value=prefs.signature===undefined?'Lucette':prefs.signature;majCartel();
 choisirModele(MODELES.some(m=>m.id===prefs.modele)?prefs.modele:'neige');
 majAnnuler();majCompte();
